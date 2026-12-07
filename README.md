@@ -1,33 +1,73 @@
-# Orbit Desk
+<p align="center">
+  <img src="media/orb.gif" alt="The assistant's orb, recorded from the running prototype" width="640">
+</p>
 
-A voice-driven desktop assistant for Windows that can act on the PC and answer with spatial information panels.
+<h1 align="center">Orbit Desk</h1>
 
-This is a solo project in active development. This repository is an overview; the source is private for now.
+<p align="center">
+  A voice-driven desktop assistant for Windows that can act on your PC<br>
+  and answer with spatial information panels instead of a chat window.
+</p>
 
-[![Demo: asking about a stock and switching to another](demo.gif)](demo.mp4)
+<p align="center"><em>Solo project · working prototype · source is private</em></p>
 
-*Real recording of the current prototype (Korean market data and weather), trimmed for length, no audio.*
+---
+
+## Demo
+
+[![Asking about a stock, then switching to another](media/demo.gif)](media/demo.mp4)
+
+Real recording of the current prototype (Korean market data and weather), trimmed for length, no audio. [Watch the MP4](media/demo.mp4).
 
 ## What it does today
 
-- **Voice conversation** with an always-on microphone and barge-in (you can interrupt it while it speaks).
-- **Acts on the PC**: opens and controls apps and a browser, reads the screen, types and clicks.
-- **Checks its own work** in several places, for example confirming that an app really launched before saying so.
-- **Everyday help**: documents, reminders and scheduled jobs, media control, places and weather.
-- **Memory** of facts the user shares, with the ability to forget them.
+| | |
+|---|---|
+| **Talk** | Always-on microphone with barge-in: interrupt it while it speaks. |
+| **Act** | Opens and controls apps and a browser, reads the screen, types and clicks. |
+| **Show** | Answers with visual panels built from tool results. |
+| **Help** | Documents, reminders and scheduled jobs, media control, places and weather. |
+| **Remember** | Keeps facts you share, and can forget them. |
 
-## What it is working toward
+## How it works
 
-**Panels that carry real information.** Instead of a chat window, answers become translucent panels placed in 3D space: a map with a card per site, a price history with its turning points and the headline behind them, a dossier that gathers sources around one subject. Each panel is composed from real tool output, with no placeholder filler.
-
-Rendering is moving to WebGL (three.js) for real glass transmission, bloom and depth of field, live on a mid-range GPU.
-
-## How it is built
+```mermaid
+flowchart LR
+    V[Voice or typed request] --> B[LLM agent decides]
+    B --> T[Tools: apps, browser, files, data]
+    T --> C{Effect observed?}
+    C -- yes --> P[Speak and show panels]
+    C -- no --> B
+    B -. money, sign-in, captcha .-> G[Gated: the user decides]
+```
 
 - An LLM agent (currently Claude) makes the decisions and calls tools.
 - A Python core, with a Qt desktop shell and web-technology panels.
 - Money, sign-in and captcha steps are deliberately gated.
 
+## One design rule, in code
+
+An action is only "done" when its effect can be observed. [`examples/verified_action.py`](examples/verified_action.py) is a small standalone sketch of that idea (written for this page, not taken from the product).
+
+```
+python examples/verified_action.py
+window in front=True   ->  done
+window in front=False  ->  unverified
+```
+
+The prototype does not meet this rule everywhere yet; closing those gaps is current work.
+
+## Roadmap
+
+- [ ] **Operate any window the user already has open**, not only ones the assistant launched.
+- [ ] **Panels that carry real information**: a map with a card per site, a price history with its turning points and the headline behind them, a dossier that gathers sources around one subject.
+- [ ] **WebGL rendering (three.js)** for glass transmission, bloom and depth of field on a mid-range GPU.
+- [ ] A 3D space where panels can be moved, enlarged and linked.
+
 ## Status
 
 Prototype. Things break, and some features are switched off until they are verified.
+
+---
+
+© 2026. All rights reserved. This repository is an overview of a private project; no license to reuse its contents is granted.

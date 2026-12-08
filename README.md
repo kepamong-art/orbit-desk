@@ -64,6 +64,19 @@ The prototype does not meet this rule everywhere yet; closing those gaps is curr
 - [ ] **WebGL rendering (three.js)** for glass transmission, bloom and depth of field on a mid-range GPU.
 - [ ] A 3D space where panels can be moved, enlarged and linked.
 
+## Next: working with Grok Build
+
+*Planned, not built yet.* Talk to Orbit Desk, let Grok Build do the coding, watch it on panels, and give Grok Build a way to check results on a real desktop.
+
+| Phase | Interface | Outcome |
+|---|---|---|
+| 1 | Headless mode | Hand off a task by voice, see progress on a panel |
+| 2 | ACP | Redirect a running session mid-task |
+| 3 | MCP server | Grok Build verifies its change in a real window |
+| 4 | Skill / plugin | Share the verify-before-done workflow |
+
+[Read the full plan →](docs/GROK_BUILD_PLAN.md)
+
 ## Status
 
 Prototype. Things break, and some features are switched off until they are verified.

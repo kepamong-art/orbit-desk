@@ -57,6 +57,12 @@ window in front=False  ->  unverified
 
 The prototype does not meet this rule everywhere yet; closing those gaps is current work.
 
+## Under the hood
+
+- [How it decides and acts](docs/DESIGN.md): the turn loop, the rules it is built around, and a recent engineering log.
+- [`examples/effect_loop.py`](examples/effect_loop.py): try the cheapest route first, believe only observed effects, stop at gates.
+- [`examples/agent_adapters.py`](examples/agent_adapters.py): the planned Grok Build / Claude Code choice behind one interface.
+
 ## Roadmap
 
 - [ ] **Operate any window the user already has open**, not only ones the assistant launched.

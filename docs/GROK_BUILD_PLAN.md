@@ -9,7 +9,7 @@
 Put together:
 
 - **You talk**, instead of typing into a terminal.
-- **Grok Build does the coding work.**
+- **You choose who does the coding work:** Grok Build or Claude Code, per task or as a default.
 - **Orbit Desk shows it as it happens** on panels, and lets you interrupt by voice.
 - **Grok Build can reach past the terminal** and ask Orbit Desk to check something on the real desktop.
 
@@ -22,6 +22,21 @@ flowchart LR
     G -- "desktop tools (MCP)" --> O
     O --> W[Windows apps and browser]
 ```
+
+## Choose your coding agent
+
+Orbit Desk will treat the coding agent as a swappable part. "Use Grok for this one" or "ask Claude" picks it; otherwise your default is used.
+
+One small interface (start, stream progress, interrupt, ask for approval), one adapter per agent:
+
+| What Orbit Desk needs | Grok Build | Claude Code |
+|---|---|---|
+| One-shot task | `grok -p` with `--output-format streaming-json` | `claude -p` with `--output-format stream-json` |
+| Live, interruptible session | ACP (`grok agent stdio`) | Claude Agent SDK |
+| Desktop tools | `grok mcp add` | `claude mcp add` |
+| Verify-before-done workflow | `SKILL.md` skill | `SKILL.md` skill |
+
+Panels, voice, approvals and the safety gates stay the same whichever agent is running. The phases below are written for Grok Build; the Claude Code adapter follows the same tests.
 
 ## Phases
 
@@ -71,6 +86,7 @@ grok mcp add orbit-desk -- <command that starts the local server>
 ## How I will judge it
 
 - **Obstacle tasks:** a set of 23 small desktop and web tasks (cookie walls, hover-only menus, icon-only buttons, right-click menus). Pass means the page or window reports the right end state.
+- **Same tasks, both agents:** each task is run with either one, so the choice can rest on results.
 - **Honesty:** how often something is reported done when it was not. The target is zero.
 - **Effort:** time and number of turns from spoken request to verified result.
 

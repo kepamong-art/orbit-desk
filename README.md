@@ -66,7 +66,7 @@ The prototype does not meet this rule everywhere yet; closing those gaps is curr
 
 ## Next: working with Grok Build
 
-*Planned, not built yet.* Talk to Orbit Desk, let Grok Build do the coding, watch it on panels, and give Grok Build a way to check results on a real desktop.
+*Planned, not built yet.* Talk to Orbit Desk, choose who does the coding (Grok Build or Claude Code), watch it on panels, and give the agent a way to check results on a real desktop.
 
 | Phase | Interface | Outcome |
 |---|---|---|

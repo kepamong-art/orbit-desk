@@ -70,6 +70,12 @@ The prototype does not meet this rule everywhere yet; closing those gaps is curr
 - [ ] **WebGL rendering (three.js)** for glass transmission, bloom and depth of field on a mid-range GPU.
 - [ ] A 3D space where panels can be moved, enlarged and linked.
 
+## Tried now: Grok Build compatibility
+
+I ran Grok Build 1.0.106 on Windows against Claude Code project files, without an account: all 15 file types I planted were picked up in a trusted folder, and an MCP server registered through `.mcp.json` connected. The run also turned up five concrete issues to report.
+
+[Probe script and results →](experiments/grok-compat-probe/)
+
 ## Next: working with Grok Build
 
 *Planned, not built yet.* Talk to Orbit Desk, choose who does the coding (Grok Build or Claude Code), watch it on panels, and give the agent a way to check results on a real desktop.
@@ -89,4 +95,4 @@ Prototype. Things break, and some features are switched off until they are verif
 
 ---
 
-© 2026. All rights reserved. This repository is an overview of a private project; no license to reuse its contents is granted.
+© 2026. All rights reserved. This repository is an overview of a private project; no license to reuse its contents is granted, except for `experiments/grok-compat-probe`, which is MIT licensed.
